@@ -1,0 +1,202 @@
+// ru.ron - Russian localization for UHPMK
+
+(
+    main: (
+        info: (
+            uhpmk_started: "UHPMK запущен",
+        ),
+    ),
+
+    uhpmk: (
+        init: (
+            uhp_toml_created: "Шаблон uhp.toml создан в {}",
+            symlist_created: "Шаблон symlist создан в {}",
+        ),
+
+        build: (
+            dir_not_found: "Директория пакета не найдена: {}",
+            script_not_found: "Скрипт сборки не найден: {}",
+            executing_script: "Выполнение скрипта сборки: {}",
+            script_failed: "Скрипт сборки завершился с ошибкой: {}",
+            script_completed: "Скрипт сборки успешно выполнен",
+        ),
+
+        pack: (
+            meta_not_found: "uhp.toml не найден в {}",
+            package_packed: "Пакет упакован в {}",
+        ),
+    ),
+
+    packer: (
+        error: (
+            io_error: "Ошибка ввода-вывода: {}",
+            package_error: "Ошибка пакета: {}",
+            toml_error: "Ошибка TOML: {}",
+            toml_parse_error: "Ошибка парсинга TOML: {}",
+        ),
+
+        process: (
+            parsing_metadata: "Парсинг метаданных из {}",
+            metadata_parsed: "Метаданные пакета: {} версия {}",
+            creating_archive: "Создание архива {}-{}.uhp",
+            archive_created: "Архив создан: {}",
+            adding_files: "Добавление файлов в архив из {}",
+        ),
+    ),
+
+    package: (
+        metadata: (
+            template_created: "Создан шаблон пакета: {} версия {}",
+            saving_toml: "Сохранение TOML в {}",
+            loading_toml: "Загрузка TOML из {}",
+            serialization_error: "Ошибка сериализации пакета",
+            deserialization_error: "Ошибка десериализации пакета",
+        ),
+    ),
+
+    symlist: (
+        template_saved: "Шаблон symlist сохранен в {}",
+        template_content: "# Список символических ссылок для пакета
+# Формат: <исходный_путь> <целевой_путь_с_переменными>
+#
+# Доступные переменные:
+#   $HOME - домашняя директория пользователя
+#   $XDG_DATA_HOME - директория данных пользователя (~/.local/share)
+#   $XDG_CONFIG_HOME - директория конфигурации пользователя (~/.config)
+#   $XDG_BIN_HOME - директория бинарников пользователя (~/.local/bin)
+
+bin/my_binary $HOME/.local/bin/my_binary
+share/applications/my_app.desktop $XDG_DATA_HOME/applications/my_app.desktop",
+    ),
+
+    cli: (
+        commands: (
+            init: (
+                description: "Инициализировать новый шаблон пакета",
+                out_dir_help: "Выходная директория для шаблона",
+            ),
+            build: (
+                description: "Собрать пакет используя скрипт сборки",
+                package_dir_help: "Директория пакета",
+                pack_help: "Упаковать после сборки",
+                install_help: "Установить после упаковки",
+                out_dir_help: "Выходная директория для пакета",
+            ),
+            pack: (
+                description: "Упаковать директорию в .uhp архив",
+                package_dir_help: "Директория пакета",
+                out_dir_help: "Выходная директория для архива",
+            ),
+        ),
+
+        help: (
+            header: "UHPM Package Maker",
+            version: "Версия {}",
+            about: "Инструмент для создания и упаковки пакетов UHPM",
+            usage: "Использование: {} [КОМАНДА] [ОПЦИИ]",
+            commands: "Доступные команды:",
+            options: "Опции:",
+        ),
+
+        errors: (
+            invalid_command: "Неверная команда: {}",
+            missing_argument: "Отсутствует обязательный аргумент: {}",
+            invalid_path: "Неверный путь: {}",
+            permission_denied: "Отказано в доступе: {}",
+        ),
+    ),
+
+    build: (
+        script: (
+            setting_permissions: "Установка прав выполнения для скрипта сборки",
+            execution_started: "Запуск скрипта сборки",
+            execution_completed: "Скрипт сборки выполнен успешно",
+            execution_failed: "Скрипт сборки завершился с ошибкой",
+            output_directory: "Выходная директория сборки: {}",
+        ),
+    ),
+
+    archive: (
+        creation: (
+            starting: "Начало создания архива",
+            compressing: "Сжатие файлов",
+            adding_directory: "Добавление директории: {}",
+            finalizing: "Финаализация архива",
+            completed: "Архив успешно создан",
+        ),
+
+        structure: (
+            missing_metadata: "Отсутствует файл метаданных uhp.toml",
+            invalid_metadata: "Неверный формат метаданных",
+            missing_files: "Отсутствуют необходимые файлы пакета",
+        ),
+    ),
+
+    validation: (
+        package_name: (
+            empty: "Имя пакета не может быть пустым",
+            invalid_chars: "Имя пакета содержит недопустимые символы: {}",
+            too_long: "Имя пакета слишком длинное",
+        ),
+
+        version: (
+            invalid_format: "Неверный формат версии: {}",
+            parse_error: "Ошибка парсинга версии: {}",
+        ),
+
+        checksum: (
+            empty: "Контрольная сумма не может быть пустой",
+            invalid_format: "Неверный формат контрольной суммы",
+        ),
+
+        dependencies: (
+            invalid_format: "Неверный формат зависимостей",
+            self_dependency: "Пакет не может зависеть от самого себя",
+            circular_dependency: "Обнаружена циклическая зависимость",
+        ),
+    ),
+
+    warnings: (
+        template: (
+            default_values: "Используются значения по умолчанию для полей TODO",
+            missing_build_script: "Скрипт сборки uhpbuild не найден",
+            large_files: "Обнаружены большие файлы в пакете",
+        ),
+
+        build: (
+            long_execution: "Скрипт сборки выполняется слишком долго",
+            high_resource_usage: "Скрипт сборки использует много ресурсов",
+        ),
+
+        pack: (
+            duplicate_files: "Обнаружены дублирующиеся файлы в архиве",
+            symlinks_preserved: "Символические ссылки сохранены в архиве",
+            permissions_preserved: "Права доступа сохранены в архиве",
+        ),
+    ),
+
+    success: (
+        init: "Шаблон пакета успешно создан",
+        build: "Пакет успешно собран",
+        pack: "Пакет успешно упакован",
+        all_operations: "Все операции завершены успешно",
+    ),
+
+    progress: (
+        init: "Создание шаблона пакета...",
+        build: "Сборка пакета...",
+        pack: "Упаковка пакета...",
+        validating: "Проверка пакета...",
+        cleaning: "Очистка временных файлов...",
+    ),
+
+    file_operations: (
+        creating_directory: "Создание директории: {}",
+        creating_file: "Создание файла: {}",
+        reading_file: "Чтение файла: {}",
+        writing_file: "Запись файла: {}",
+        deleting_file: "Удаление файла: {}",
+        copying_file: "Копирование файла: {} -> {}",
+        moving_file: "Перемещение файла: {} -> {}",
+    ),
+)

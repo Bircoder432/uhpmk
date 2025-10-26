@@ -1,0 +1,31 @@
+// en.ron - English localization for UHPMK
+
+(
+    main: (
+        info: (
+            uhpmk_started: "UHPMK started",
+        ),
+    ),
+
+    uhpmk: (
+        init: (
+            uhp_toml_created: "Template uhp.toml created at {}",
+            symlist_created: "Template symlist created at {}",
+        ),
+
+        build: (
+            dir_not_found: "Package directory not found: {}",
+            script_not_found: "Build script not found: {}",
+            executing_script: "Executing build script: {}",
+            script_failed: "Build script failed with code: {}",
+            script_completed: "Build script completed successfully",
+        ),
+
+        pack: (
+            meta_not_found: "uhp.toml not found in {}",
+            package_packed: "Package packed to {}",
+        ),
+    ),
+
+    // ... остальная структура аналогична русской версии
+)

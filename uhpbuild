@@ -1,0 +1,7 @@
+#!/bin/bash
+cargo build --release
+mkdir package
+cp target/release/uhpmk ./package/uhpmk
+cp uhp.toml ./package/uhp.toml
+cp symlist ./package/symlist
+cd package
